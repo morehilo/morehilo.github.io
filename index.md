@@ -2,119 +2,109 @@
 layout: default
 ---
 
-<div class="profile-header">
-  <a href="https://github.com/morehilo" target="_blank">
-    <img src="https://github.com/morehilo.png" alt="Hilo Profile" class="profile-avatar">
-  </a>
-  
-  <div class="profile-info">
-    <h1>Hola soy Hilo 👋</h1>
-    <p><strong>Junior SOC Analyst</strong> - Open to work (España / Remoto)</p>
-    <p>Threat Detection · Incident Response · Security Monitoring</p>
-    <p><a href="https://github.com/morehilo">GitHub</a> | <a href="#">LinkedIn</a> | <a href="#">CV</a></p>
+<div id="portfolio-view">
+<section class="writeups-section" aria-label="Write-ups y Sherlocks">
+  <h2 class="section-heading">Write-ups &amp; Sherlocks <span class="section-count">{{ site.data.writeups.size }}</span></h2>
+  <p class="intro-text">
+    Aquí documento mi viaje por Sherlocks y máquinas. Estos write-ups desglosan paso a paso cada reto, cubriendo estrategias de enumeración, análisis, explotación y las lecciones clave de cada uno.
+  </p>
+  <div class="controls-bar">
+    <div class="view-controls">
+      <button type="button" class="btn-view" data-view="carousel">🎠 Carrusel</button>
+      <button type="button" class="btn-view active" data-view="list">📋 Lista</button>
+    </div>
+    <div id="carousel-arrows" class="carousel-arrows" hidden>
+      <button type="button" class="btn-carousel-arrow" id="carousel-prev" aria-label="Proyecto anterior">‹</button>
+      <span id="carousel-counter" class="carousel-counter">1 / {{ site.data.writeups.size }}</span>
+      <button type="button" class="btn-carousel-arrow" id="carousel-next" aria-label="Siguiente proyecto">›</button>
+    </div>
+  </div>
+  <div class="writeups-container list-view" id="writeups-container">
+  {% for item in site.data.writeups %}
+  <article class="writeup-card" data-id="{{ item.id }}">
+    <div class="card-case-tab">{{ item.case_code }}</div>
+    <div class="card-layout">
+      <div class="card-logo-wrap">
+        <img src="{{ item.logo }}" alt="Logo de {{ item.title }}" class="card-logo" loading="lazy">
+      </div>
+      <div class="card-content">
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <h3>{{ item.title }}</h3>
+          </div>
+          <div class="card-meta">
+            <span class="meta-badge">{{ item.category }}</span>
+            <span class="meta-badge meta-date">{{ item.date }}</span>
+          </div>
+        </div>
+        <p class="writeup-desc">{{ item.summary }}</p>
+        <div class="tags-container">
+          {% for feature in item.features %}
+          <span class="tag">{{ feature }}</span>
+          {% endfor %}
+        </div>
+        <div class="card-footer">
+          <a href="#writeup={{ item.id }}" class="writeup-link">Leer Write-up →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+  </div>
+</section>
+</div>
+
+<section id="writeup-reader" class="writeup-reader" hidden>
+  <div class="reader-topbar">
+    <button type="button" class="btn-back" data-action="close-reader">← Volver a write-ups</button>
+    <div class="reader-topbar-actions">
+      <button type="button" class="btn-nav-sm" id="reader-prev-btn" data-action="nav-writeup" title="Write-up anterior">
+        ‹ <span class="nav-label">Anterior</span>
+      </button>
+      <button type="button" class="btn-nav-sm" id="reader-next-btn" data-action="nav-writeup" title="Siguiente write-up">
+        <span class="nav-label">Siguiente</span> ›
+      </button>
+      <a id="reader-github-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-github-src">En GitHub</a>
+    </div>
+  </div>
+  <div class="reader-hero">
+    <div class="reader-logo-wrap">
+      <img id="reader-logo" src="" alt="" class="reader-logo">
+    </div>
+    <div class="reader-hero-info">
+      <div class="reader-hero-meta">
+        <span id="reader-case" class="reader-case-pill"></span>
+        <span id="reader-category" class="meta-badge"></span>
+        <span id="reader-date" class="meta-badge meta-date"></span>
+      </div>
+      <h2 id="reader-title" class="reader-title"></h2>
+      <div id="reader-features" class="reader-features"></div>
+    </div>
+  </div>
+  <nav id="reader-toc" class="reader-toc" aria-label="Secciones del write-up" hidden></nav>
+  <article id="reader-content" class="writeup-prose"></article>
+  <div class="reader-footer-bar">
+    <button type="button" class="btn-back" data-action="close-reader">← Volver a todos los write-ups</button>
+    <div class="reader-footer-nav">
+      <button type="button" class="btn-nav-sm" id="reader-footer-prev" data-action="nav-writeup">
+        ‹ <span class="nav-label">Anterior</span>
+      </button>
+      <button type="button" class="btn-nav-sm" id="reader-footer-next" data-action="nav-writeup">
+        <span class="nav-label">Siguiente</span> ›
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="img-lightbox" class="img-lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de evidencia">
+  <button type="button" class="lightbox-close" data-action="close-lightbox" aria-label="Cerrar imagen">✕</button>
+  <div class="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 </div>
 
-<p style="color: var(--text-muted); margin-bottom: 2rem;">
-  Aquí documento mi viaje por Sherlocks y máquinas. Estos write-ups desglosan paso a paso cada reto, cubriendo estrategias de enumeración, análisis, explotación y las lecciones clave de cada uno.
-</p>
-
-<div class="view-controls">
-  <button class="btn-view" onclick="setView('carousel')">🎠 Carrusel</button>
-  <button class="btn-view active" onclick="setView('list')">📋 Lista</button>
-</div>
-
-<div class="writeups-container list-view" id="writeups-container">
-
-  <!-- BFT -->
-  <div class="writeup-card">
-    <h3>BFT</h3>
-    <div class="tags-container">
-      <span class="tag">Sherlock</span>
-      <span class="tag">Forensics</span>
-      <span class="tag">Julio 2026</span>
-    </div>
-    <p class="writeup-desc">Análisis de NTFS ($MFT), IOCs de Zone.Identifier (MOTW) y recuperación de detalles de C2.</p>
-    <a href="https://github.com/morehilo/project_hub/blob/master/Machines/01-Sherlocks/Completed/Very-Easy/BFT/BFT.md" class="writeup-link" target="_blank">Read Write-up →</a>
-  </div>
-
-  <!-- Brutus -->
-  <div class="writeup-card">
-    <h3>Brutus</h3>
-    <div class="tags-container">
-      <span class="tag">Sherlock</span>
-      <span class="tag">Log Analysis</span>
-      <span class="tag">Septiembre 2026</span>
-    </div>
-    <p class="writeup-desc">Investigación de logs y correlación de eventos para identificar actividad maliciosa.</p>
-    <a href="https://github.com/morehilo/project_hub/blob/master/Machines/01-Sherlocks/Completed/Very-Easy/Brutus/Brutus.md" class="writeup-link" target="_blank">Read Write-up →</a>
-  </div>
-
-  <!-- Unit42 -->
-  <div class="writeup-card">
-    <h3>Unit42</h3>
-    <div class="tags-container">
-      <span class="tag">Sherlock</span>
-      <span class="tag">Malware</span>
-      <span class="tag">Septiembre 2026</span>
-    </div>
-    <p class="writeup-desc">Análisis de tráfico de red y artefactos para desentrañar la infraestructura del atacante.</p>
-    <a href="https://github.com/morehilo/project_hub/blob/master/Machines/01-Sherlocks/Completed/Very-Easy/Unit42/Unit42.md" class="writeup-link" target="_blank">Read Write-up →</a>
-  </div>
-
-  <!-- Noxious -->
-  <div class="writeup-card">
-    <h3>Noxious</h3>
-    <div class="tags-container">
-      <span class="tag">Sherlock</span>
-      <span class="tag">Network</span>
-      <span class="tag">Septiembre 2026</span>
-    </div>
-    <p class="writeup-desc">Detección de reconocimiento de red y explotación de servicios expuestos.</p>
-    <a href="https://github.com/morehilo/project_hub/blob/master/Machines/01-Sherlocks/Completed/Very-Easy/Noxious/Noxious.md" class="writeup-link" target="_blank">Read Write-up →</a>
-  </div>
-
-  <!-- PHP-CGI -->
-  <div class="writeup-card">
-    <h3>PHP-CGI</h3>
-    <div class="tags-container">
-      <span class="tag">Sherlock</span>
-      <span class="tag">Web</span>
-      <span class="tag">CVE-2024-4577</span>
-    </div>
-    <p class="writeup-desc">Explotación de la vulnerabilidad de inyección de argumentos en PHP-CGI.</p>
-    <a href="https://github.com/morehilo/project_hub/blob/master/Machines/01-Sherlocks/Completed/Easy/PHP-CGI_(CVE-2024-4577)/PHP-CGI_(CVE-2024-4577).md" class="writeup-link" target="_blank">Read Write-up →</a>
-  </div>
-
-  <!-- Bumblebee -->
-  <div class="writeup-card">
-    <h3>Bumblebee</h3>
-    <div class="tags-container">
-      <span class="tag">Sherlock</span>
-      <span class="tag">Forensics</span>
-      <span class="tag">Windows</span>
-    </div>
-    <p class="writeup-desc">Artefactos de ejecución de malware y análisis de persistencia en Windows.</p>
-    <a href="https://github.com/morehilo/project_hub/blob/master/Machines/01-Sherlocks/Completed/Easy/Bumblebee/Bumblebee.md" class="writeup-link" target="_blank">Read Write-up →</a>
-  </div>
-
-</div>
-
-<script>
-  function setView(view) {
-    const container = document.getElementById('writeups-container');
-    const buttons = document.querySelectorAll('.btn-view');
-    
-    // Resetear clases de botones
-    buttons.forEach(btn => btn.classList.remove('active'));
-    container.className = 'writeups-container';
-    
-    if (view === 'carousel') {
-      container.classList.add('carousel-view');
-      buttons[0].classList.add('active');
-    } else {
-      container.classList.add('list-view');
-      buttons[1].classList.add('active');
-    }
-  }
-</script>
+<script type="application/json" id="writeups-data">{{ site.data.writeups | jsonify }}</script>
+<script src="{{ '/assets/js/marked.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/purify.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/writeup-viewer.js' | relative_url }}"></script>

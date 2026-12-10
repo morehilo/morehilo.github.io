@@ -1,0 +1,38 @@
+<article class="cred-card{% if include.item.progress_total %} has-progress{% endif %}" style="--c: {{ include.item.accent }};">
+  <div class="cred-top">
+    <div class="cred-id">
+      <span class="cred-icon-box" aria-hidden="true">
+        {% if include.item.icon == "htb" %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M12 2 21 7v10l-9 5-9-5V7z"/>
+          <path d="M3 7l9 5 9-5M12 12v10"/>
+        </svg>
+        {% elsif include.item.icon == "shield" %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/>
+          <polyline points="8 6 2 12 8 18"/>
+        </svg>
+        {% endif %}
+      </span>
+      <h4 class="cred-name">{{ include.item.title }}</h4>
+    </div>
+    <span class="cred-status">{{ include.item.status }}</span>
+  </div>
+  <p class="cred-full">{{ include.item.full_name }}</p>
+  {% if include.item.progress_total %}
+  {% assign pct = include.item.progress_done | times: 100 | divided_by: include.item.progress_total %}
+  <div class="cred-progress">
+    <div class="cred-progress-head">
+      <span class="cred-progress-val">{{ include.item.progress_label }}</span>
+    </div>
+    <div class="cred-progress-track" role="progressbar" aria-valuenow="{{ include.item.progress_done }}" aria-valuemin="0" aria-valuemax="{{ include.item.progress_total }}">
+      <span class="cred-progress-fill" style="width: {{ pct }}%;"></span>
+    </div>
+  </div>
+  {% endif %}
+</article>
