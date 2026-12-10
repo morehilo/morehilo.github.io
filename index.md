@@ -6,7 +6,7 @@ layout: default
 <section class="writeups-section" aria-label="Write-ups y Sherlocks">
   <h2 class="section-heading">Write-ups &amp; Sherlocks <span class="section-count">{{ site.data.writeups.size }}</span></h2>
   <p class="intro-text">
-    Aquí documento mi viaje por Sherlocks y máquinas. Estos write-ups desglosan paso a paso cada reto, cubriendo estrategias de enumeración, análisis, explotación y las lecciones clave de cada uno.
+    Aquí documento mi viaje por Sherlocks y máquinas. Estos write-ups desglosan paso a paso cada máquina (sherlock), cubriendo estrategias de enumeración, análisis, detección y las lecciones clave de cada uno.
   </p>
   <div class="controls-bar">
     <div class="view-controls">
